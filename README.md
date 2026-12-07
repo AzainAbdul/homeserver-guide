@@ -72,3 +72,12 @@ The data folders (`npm/data/`, `vault/vw-data/`), `.env` files, certificates, Cl
 - Raspberry Pi OS Lite (64-bit), Docker Engine with the Compose plugin
 - Tailscale (free personal plan)
 - Domain registered at Squarespace, DNS hosted on Cloudflare (free plan)
+
+## Credits
+
+- NPM setup based on [Securely Host Bitwarden For FREE With Vaultwarden NOW!](https://youtu.be/AwJXizTdth0?si=wzXgJr3AWQdisRYw) by Thomas Wilde
+- [Nginx Proxy Manager](https://github.com/NginxProxyManager/nginx-proxy-manager)
+- [Vaultwarden](https://github.com/dani-garcia/vaultwarden): an unofficial Bitwarden-compatible server.
+  This project is not affiliated with Bitwarden, Inc. Report Vaultwarden issues to Vaultwarden, not to Bitwarden.
+- [GoAccess](https://goaccess.io) and [goaccess-for-nginxproxymanager](https://github.com/xavier-hernandez/goaccess-for-nginxproxymanager)
+- [Tailscale](https://tailscale.com), [Cloudflare](https://www.cloudflare.com), [Let's Encrypt](https://letsencrypt.org)
