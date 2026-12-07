@@ -16,7 +16,7 @@ A single record sends every subdomain to the Pi:
 
 New services never need DNS changes: `vault.example.com`, `stats.example.com` or anything else resolves to the Pi automatically. It must stay **DNS only**: Cloudflare's proxy cannot reach a Tailscale IP. Cloudflare shows it as "DNS only – reserved IP", which is expected.
 
-Publishing a Tailscale IP in public DNS is harmless: nobody outside the tailnet can connect to it.
+Publishing a Tailscale IP in public DNS is relatively harmless: anyone can look up the name, but the address comes from the 100.64.0.0/10 shared address space (RFC 6598), which isn't routed on the public internet, so only devices in your tailnet can connect. The names themselves are public, so don't put anything sensitive in a subdomain name. (See Tailscale's DNS documentation.)
 
 ## 3.2 Add the domain to Cloudflare
 
