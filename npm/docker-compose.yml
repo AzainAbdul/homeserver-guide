@@ -1,0 +1,37 @@
+# Nginx Proxy Manager + GoAccess
+# Location on the Pi: ~/docker/npm/docker-compose.yml
+
+services:
+  nginx_proxy_manager:
+    image: "jc21/nginx-proxy-manager:latest"
+    container_name: nginx_proxy_manager
+    restart: unless-stopped
+    # Host networking: NPM listens on the Pi's ports 80, 443 and 81 directly,
+    # and 127.0.0.1 inside NPM is the Pi itself. A "ports:" section would be
+    # ignored in this mode, so there is none.
+    network_mode: "host"
+    volumes:
+      - ./data/npm_data:/data                       # database, settings, per-site logs
+      - ./data/npm_letsencrypt:/etc/letsencrypt     # certificates
+      - ./data/npm_logs:/var/log/nginx
+    environment:
+      TZ: "Asia/Kolkata"
+      DB_SQLITE_FILE: "/data/database.sqlite"
+      # Creates the first admin account. Change both, or delete these two lines
+      # and create the account on NPM's first-run screen.
+      INITIAL_ADMIN_EMAIL: "you@example.com"
+      INITIAL_ADMIN_PASSWORD: "CHANGE_ME"
+
+  goaccess:
+    image: justsky/goaccess-for-nginxproxymanager:latest
+    container_name: goaccess
+    restart: unless-stopped
+    environment:
+      - TZ=Asia/Kolkata
+      - BASIC_AUTH=True
+      - BASIC_AUTH_USERNAME=CHANGE_ME
+      - BASIC_AUTH_PASSWORD=CHANGE_ME
+    ports:
+      - "127.0.0.1:7880:7880"     # only reachable through NPM (stats.example.com)
+    volumes:
+      - ./data/npm_data/logs:/opt/log:ro

@@ -1,0 +1,18 @@
+# Vaultwarden
+# Location on the Pi: ~/docker/vault/docker-compose.yml
+
+services:
+  vaultwarden:
+    image: vaultwarden/server:latest
+    container_name: vaultwarden
+    restart: unless-stopped
+    environment:
+      DOMAIN: "https://vault.example.com"
+      SIGNUPS_ALLOWED: "false"       # set to "true" only while creating an account
+      SHOW_PASSWORD_HINT: "false"
+      TZ: "Asia/Kolkata"
+      # No ADMIN_TOKEN: the /admin panel stays disabled (see docs/05-vaultwarden.md)
+    volumes:
+      - ./vw-data/:/data/
+    ports:
+      - "127.0.0.1:8000:80"          # Pi port 8000 (localhost only) -> container port 80

@@ -1,0 +1,20 @@
+# Service data: databases, private keys, certificates, logs
+npm/data/
+vault/vw-data/
+**/data/
+**/letsencrypt/
+
+# Secrets
+.env
+*.env
+*.pem
+*.key
+
+# Backups and exports
+*.tar.gz
+*.json.bak
+goaccess-*.json
+bitwarden_*export*.json
+
+# OS clutter
+.DS_Store
